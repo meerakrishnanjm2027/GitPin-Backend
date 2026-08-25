@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GitPin - Student Resources</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f5f6f8;
+
+            color: #222;
+
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+
+            background: white;
+
+            padding: 25px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            box-shadow:
+                0 2px 10px
+                rgba(0,0,0,0.08);
+
+        }
+
+
+        .header-content {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        h1 {
+
+            margin: 0;
+
+            font-size: 32px;
+
+        }
+
+
+        .subtitle {
+
+            color: #666;
+
+            margin-top: 6px;
+
+        }
+
+
+        /* ==============================
+           SEARCH
+        ============================== */
+
+        .search-box {
+
+            margin-top: 20px;
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+        #search {
+
+            flex: 1;
+
+            padding: 14px 18px;
+
+            border:
+                1px solid #ddd;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            outline: none;
+
+        }
+
+
+        #search:focus {
+
+            border-color: #555;
+
+        }
+
+
+        /* ==============================
+           UPLOAD
+        ============================== */
+
+        .upload-section {
+
+            max-width: 1200px;
+
+            margin: 25px auto;
+
+            padding: 20px;
+
+            background: white;
+
+            border-radius: 12px;
+
+        }
+
+
+        .upload-row {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            align-items: center;
+
+        }
+
+
+        input[type="file"] {
+
+            flex: 1;
+
+            min-width: 220px;
+
+        }
+
+
+        button {
+
+            border: none;
+
+            padding: 12px 20px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+        }
+
+
+        .upload-button {
+
+            background: #111;
+
+            color: white;
+
+        }
+
+
+        .upload-button:hover {
+
+            background: #333;
+
+        }
+
+
+        /* ==============================
+           STATUS
+        ============================== */
+
+        #status {
+
+            color: #777;
+
+            margin-top: 12px;
+
+        }
+
+
+        /* ==============================
+           FILTERS
+        ============================== */
+
+        .filters {
+
+            max-width: 1200px;
+
+            margin: 20px auto;
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .filter {
+
+            background: white;
+
+            border:
+                1px solid #ddd;
+
+            color: #333;
+
+        }
+
+
+        .filter.active {
+
+            background: #111;
+
+            color: white;
+
+        }
+
+
+        /* ==============================
+           GALLERY
+        ============================== */
+
+        .gallery {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding:
+                10px 20px 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(230px, 1fr)
+                );
+
+            gap: 20px;
+
+        }
+
+
+        /* ==============================
+           CARD
+        ============================== */
+
+        .card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 2px 10px
+                rgba(0,0,0,0.07);
+
+            transition:
+                transform 0.2s;
+
+        }
+
+
+        .card:hover {
+
+            transform:
+                translateY(-4px);
+
+        }
+
+
+        /* ==============================
+           IMAGE
+        ============================== */
+
+        .image-preview {
+
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            display: block;
+
+        }
+
+
+        /* ==============================
+           PDF
+        ============================== */
+
+        .pdf-preview {
+
+            width: 100%;
+
+            height: 250px;
+
+            border: none;
+
+        }
+
+
+        /* ==============================
+           TEXT
+        ============================== */
+
+        .text-preview {
+
+            height: 220px;
+
+            padding: 15px;
+
+            overflow: hidden;
+
+            background: #fafafa;
+
+            white-space: pre-wrap;
+
+            font-family:
+                monospace;
+
+            font-size: 13px;
+
+        }
+
+
+        /* ==============================
+           FILE ICON
+        ============================== */
+
+        .file-icon {
+
+            height: 220px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            background: #f1f1f1;
+
+            font-size: 60px;
+
+        }
+
+
+        .file-type {
+
+            font-size: 15px;
+
+            color: #777;
+
+            margin-top: 10px;
+
+        }
+
+
+        /* ==============================
+           CARD INFO
+        ============================== */
+
+        .card-info {
+
+            padding: 15px;
+
+        }
+
+
+        .filename {
+
+            font-weight: bold;
+
+            word-break: break-word;
+
+        }
+
+
+        .type {
+
+            color: #777;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .open-button {
+
+            margin-top: 12px;
+
+            width: 100%;
+
+            background: #111;
+
+            color: white;
+
+        }
+
+
+        /* ==============================
+           EMPTY
+        ============================== */
+
+        .empty {
+
+            grid-column: 1 / -1;
+
+            text-align: center;
+
+            padding: 60px;
+
+            color: #777;
+
+        }
+
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media(max-width: 600px) {
+
+            h1 {
+
+                font-size: 25px;
+
+            }
+
+
+            .gallery {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                padding:
+                    10px;
+
+            }
+
+
+            .image-preview {
+
+                height: 170px;
+
+            }
+
+
+            .text-preview {
+
+                height: 170px;
+
+            }
+
+
+            .file-icon {
+
+                height: 170px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-content">
+
+        <h1>
+            📌 GitPin
+        </h1>
+
+        <div class="subtitle">
+
+            Visual Knowledge Sharing
+            for Students
+
+        </div>
+
+
+        <div class="search-box">
+
+            <input
+                id="search"
+                type="text"
+                placeholder="🔍 Search notes, PDFs, infographics, documents..."
+            >
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     UPLOAD
+========================================= -->
+
+<section class="upload-section">
+
+    <h2>
+        📤 Share a Resource
+    </h2>
+
+
+    <p>
+        Upload useful educational resources
+        for other students.
+    </p>
+
+
+    <div class="upload-row">
+
+        <input
+            id="resource"
+            type="file"
+            accept="
+                image/*,
+                .txt,
+                .pdf,
+                .docx,
+                .pptx
+            "
+        >
+
+
+        <button
+            class="upload-button"
+            onclick="uploadResource()"
+        >
+            📤 Upload
+        </button>
+
+    </div>
+
+
+    <div id="status">
+        Loading resources...
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FILTERS
+========================================= -->
+
+<div class="filters">
+
+    <button
+        class="filter active"
+        onclick="filterResources('all', this)"
+    >
+        📚 All
+    </button>
+
+
+    <button
+        class="filter"
+        onclick="filterResources('image', this)"
+    >
+        🖼️ Images
+    </button>
+
+
+    <button
+        class="filter"
+        onclick="filterResources('text', this)"
+    >
+        📄 Notes
+    </button>
+
+
+    <button
+        class="filter"
+        onclick="filterResources('pdf', this)"
+    >
+        📕 PDF
+    </button>
+
+
+    <button
+        class="filter"
+        onclick="filterResources('word', this)"
+    >
+        📝 Word
+    </button>
+
+
+    <button
+        class="filter"
+        onclick="filterResources('powerpoint', this)"
+    >
+        📊 PPT
+    </button>
+
+</div>
+
+
+
+<!-- =========================================
+     GALLERY
+========================================= -->
+
+<div
+    id="gallery"
+    class="gallery"
+></div>
+
+
+
+<script>
+
+
+let allResources = [];
+
+let currentFilter = "all";
+
+
+// ==========================================
+// LOAD RESOURCES
+// ==========================================
+
+async function loadResources() {
+
+    const status =
+        document.getElementById(
+            "status"
+        );
+
+
+    status.textContent =
+        "Loading resources...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/resources"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            throw new Error(
+                data.message
+            );
+
+        }
+
+
+        allResources =
+            data.resources;
+
+
+        status.textContent =
+            `${data.count} resources available`;
+
+
+        applyFilters();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+
+        status.textContent =
+            "Failed to load resources.";
+
+
+        document.getElementById(
+            "gallery"
+        ).innerHTML = `
+
+            <div class="empty">
+
+                <h2>
+                    Unable to load resources
+                </h2>
+
+                <p>
+                    ${escapeHTML(
+                        error.message
+                    )}
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// ==========================================
+// SEARCH
+// ==========================================
+
+document
+    .getElementById("search")
+    .addEventListener(
+        "input",
+        applyFilters
+    );
+
+
+// ==========================================
+// FILTER
+// ==========================================
+
+function filterResources(
+    type,
+    button
+) {
+
+    currentFilter =
+        type;
+
+
+    document
+        .querySelectorAll(
+            ".filter"
+        )
+        .forEach(
+            item =>
+                item.classList.remove(
+                    "active"
+                )
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    applyFilters();
+
+}
+
+
+// ==========================================
+// APPLY SEARCH + FILTER
+// ==========================================
+
+function applyFilters() {
+
+    const search =
+        document
+            .getElementById(
+                "search"
+            )
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    let filtered =
+        allResources.filter(
+            resource => {
+
+                const matchesSearch =
+                    resource.name
+                        .toLowerCase()
+                        .includes(search);
+
+
+                const matchesType =
+                    currentFilter === "all" ||
+                    resource.type ===
+                        currentFilter;
+
+
+                return (
+                    matchesSearch &&
+                    matchesType
+                );
+
+            }
+        );
+
+
+    displayResources(
+        filtered
+    );
+
+}
+
+
+// ==========================================
+// DISPLAY
+// ==========================================
+
+function displayResources(
+    resources
+) {
+
+    const gallery =
+        document.getElementById(
+            "gallery"
+        );
+
+
+    gallery.innerHTML = "";
+
+
+    if (
+        resources.length === 0
+    ) {
+
+        gallery.innerHTML = `
+
+            <div class="empty">
+
+                <h2>
+                    No resources found
+                </h2>
+
+                <p>
+                    Try another search.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    resources.forEach(
+        resource => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "card";
+
+
+            // ==================================
+            // IMAGE
+            // ==================================
+
+            if (
+                resource.type ===
+                "image"
+            ) {
+
+                card.innerHTML = `
+
+                    <img
+                        class="image-preview"
+                        src="${resource.url}"
+                        alt="${escapeHTML(
+                            resource.name
+                        )}"
+                        loading="lazy"
+                    >
+
+                    ${createInfo(
+                        resource,
+                        "🖼️ Image"
+                    )}
+
+                `;
+
+            }
+
+
+            // ==================================
+            // TXT
+            // ==================================
+
+            else if (
+                resource.type ===
+                "text"
+            ) {
+
+                card.innerHTML = `
+
+                    <div
+                        class="text-preview"
+                        id="text-${encodeURIComponent(
+                            resource.path
+                        )}"
+                    >
+                        Loading text...
+                    </div>
+
+                    ${createInfo(
+                        resource,
+                        "📄 Text Note"
+                    )}
+
+                `;
+
+
+                loadText(
+                    resource
+                );
+
+            }
+
+
+            // ==================================
+            // PDF
+            // ==================================
+
+            else if (
+    resource.type === "pdf"
+) {
+
+    const viewerUrl =
+        "https://docs.google.com/gview?embedded=1&url=" +
+        encodeURIComponent(resource.url);
+
+    card.innerHTML = `
+
+        <iframe
+            class="pdf-preview"
+            src="${viewerUrl}"
+            loading="lazy"
+            title="${escapeHTML(resource.name)}"
+        ></iframe>
+
+        ${createInfo(
+            resource,
+            "📕 PDF Document"
+        )}
+
+    `;
+
+}
+
+
+            // ==================================
+            // WORD
+            // ==================================
+
+            else if (
+                resource.type ===
+                "word"
+            ) {
+
+                card.innerHTML = `
+
+                    <div class="file-icon">
+
+                        📝
+
+                        <div class="file-type">
+                            Microsoft Word
+                        </div>
+
+                    </div>
+
+                    ${createInfo(
+                        resource,
+                        "📝 Word Document"
+                    )}
+
+                `;
+
+            }
+
+
+            // ==================================
+            // POWERPOINT
+            // ==================================
+
+            else if (
+                resource.type ===
+                "powerpoint"
+            ) {
+
+                card.innerHTML = `
+
+                    <div class="file-icon">
+
+                        📊
+
+                        <div class="file-type">
+                            PowerPoint
+                        </div>
+
+                    </div>
+
+                    ${createInfo(
+                        resource,
+                        "📊 Presentation"
+                    )}
+
+                `;
+
+            }
+
+
+            gallery.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+// ==========================================
+// CARD INFORMATION
+// ==========================================
+
+function createInfo(
+    resource,
+    type
+) {
+
+    return `
+
+        <div class="card-info">
+
+            <div class="filename">
+
+                ${escapeHTML(
+                    resource.name
+                )}
+
+            </div>
+
+            <div class="type">
+
+                ${type}
+
+            </div>
+
+
+            <button
+                class="open-button"
+                onclick="openResource('${encodeURI(
+                    resource.url
+                )}')"
+            >
+
+                👁️ Open / Download
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================
+// LOAD TXT
+// ==========================================
+
+async function loadText(
+    resource
+) {
+
+    try {
+
+        const response =
+            await fetch(
+                resource.url
+            );
+
+
+        const text =
+            await response.text();
+
+
+        const element =
+            document.getElementById(
+                `text-${encodeURIComponent(
+                    resource.path
+                )}`
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                text;
+
+        }
+
+    }
+
+    catch {
+
+        const element =
+            document.getElementById(
+                `text-${encodeURIComponent(
+                    resource.path
+                )}`
+            );
+
+
+        if (element) {
+
+            element.textContent =
+                "Unable to preview this text file.";
+
+        }
+
+    }
+
+}
+
+
+// ==========================================
+// OPEN RESOURCE
+// ==========================================
+
+function openResource(
+    url
+) {
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+// ==========================================
+// UPLOAD
+// ==========================================
+
+async function uploadResource() {
+
+    const input =
+        document.getElementById(
+            "resource"
+        );
+
+
+    const status =
+        document.getElementById(
+            "status"
+        );
+
+
+    if (
+        !input.files.length
+    ) {
+
+        alert(
+            "Please select a resource."
+        );
+
+        return;
+
+    }
+
+
+    const file =
+        input.files[0];
+
+
+    // Maximum 10 MB
+
+    if (
+        file.size >
+        10 * 1024 * 1024
+    ) {
+
+        alert(
+            "File must be smaller than 10 MB."
+        );
+
+        return;
+
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "resource",
+        file
+    );
+
+
+    status.textContent =
+        "Uploading resource...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/upload",
+                {
+
+                    method: "POST",
+
+                    body: formData
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            throw new Error(
+                data.message
+            );
+
+        }
+
+
+        status.textContent =
+            "Resource uploaded successfully.";
+
+
+        input.value = "";
+
+
+        await loadResources();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+
+        status.textContent =
+            "Upload failed.";
+
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// HTML ESCAPE
+// ==========================================
+
+function escapeHTML(
+    text
+) {
+
+    return text
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+// ==========================================
+// START
+// ==========================================
+
+loadResources();
+
+</script>
+
+
+</body>
+
+</html>
